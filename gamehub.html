@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090d0b">
+<title>GAMEHUB — Play. Earn. Level Up.</title>
+<style>
+:root{color-scheme:dark;--bg:#090d0b;--panel:#111915;--panel2:#17221c;--line:#26362d;--green:#42e695;--muted:#91a398;--white:#f2f8f4}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#193b2a 0,transparent 48%),var(--bg);color:var(--white);font:15px/1.5 Inter,system-ui,Arial,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.wrap{width:min(1060px,calc(100% - 32px));margin:auto}.top{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}
+.logo{font-size:23px;font-weight:950;letter-spacing:-1.5px}.logo span{color:var(--green)}.status{font-size:12px;color:var(--muted);letter-spacing:1.5px}
+.panel{background:linear-gradient(145deg,#141e18,#101713);border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:0 12px 35px #0003}
+.hero{padding:42px 0 24px}.eyebrow{color:var(--green);font-size:11px;letter-spacing:2px;font-weight:800}.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.02;letter-spacing:-2px;margin:10px 0}.hero p{color:var(--muted);margin:10px 0 0}
+.login{max-width:470px;margin:55px auto;text-align:center;padding:35px}.login .mark{font-size:48px;font-weight:1000;letter-spacing:-4px}.login .mark span{color:var(--green)}
+input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:10px;background:#0b110d;color:white;margin:8px 0 12px}
+.btn{border:0;border-radius:10px;padding:12px 17px;font-weight:850;background:var(--green);color:#06130b}.btn:hover{filter:brightness(1.08)}.btn.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--white)}.btn.full{width:100%}
+.hidden{display:none!important}.dashboard{padding:28px 0 55px}
+.stats{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}.stat-label{color:var(--muted);font-size:11px;letter-spacing:1.4px}.stat-value{font-size:25px;font-weight:900;margin-top:3px}.progress{height:8px;background:#26352c;border-radius:20px;overflow:hidden;margin-top:12px}.progress div{height:100%;background:var(--green);width:0;transition:width .25s}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:23px 0}.tab{border:1px solid var(--line);background:#101813;color:var(--muted);padding:10px 16px;border-radius:10px}.tab.active{background:var(--green);color:#07150c;border-color:var(--green);font-weight:850}
+.section-title{display:flex;justify-content:space-between;align-items:end;margin:25px 0 14px}.section-title h2{margin:0;font-size:23px;letter-spacing:-.7px}.section-title p{margin:3px 0 0;color:var(--muted);font-size:13px}
+.games{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.game{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:19px;text-align:left;color:var(--white);transition:.18s}.game:hover{border-color:var(--green);transform:translateY(-2px)}.game .emoji{font-size:31px}.game h3{margin:12px 0 3px}.game p{margin:0;color:var(--muted);font-size:13px}.game .earn{display:block;color:var(--green);font-size:12px;font-weight:800;margin-top:15px}
+.playbox{max-width:570px;margin:10px auto;text-align:center}.playbox h2{margin:7px}.playbox .muted{color:var(--muted)}.big{font-size:55px;font-weight:950;line-height:1.2}.play-actions{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}.memory{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:18px auto;max-width:390px}.memory button{aspect-ratio:1;border:1px solid var(--line);border-radius:11px;background:var(--panel2);font-size:25px;color:white}.memory button.open{background:#164b34;border-color:var(--green)}
+.shop{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.item{text-align:center}.item .skin{font-size:43px}.item h3{margin:4px}.muted{color:var(--muted)}.profile{text-align:center;max-width:540px;margin:auto}.avatar{font-size:65px;margin:8px}.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
+footer{padding:25px 0;color:#718278;font-size:11px;text-align:center;border-top:1px solid #ffffff12}
+@media(max-width:680px){.stats{grid-template-columns:1fr 1fr}.stats .wide{grid-column:1/-1}.games{grid-template-columns:1fr}.shop{grid-template-columns:1fr 1fr}.hero{padding-top:30px}.panel{padding:16px}.top{height:64px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="logo">GAME<span>HUB</span></div><div class="status">PLAY · EARN · LEVEL UP</div></header>
+<section id="login" class="panel login">
+ <div class="mark">GAME<span>HUB</span></div><div class="eyebrow">YOUR GAMING SPACE</div>
+ <h2>Bereit zu spielen?</h2><p class="muted">Erstelle deinen Player und starte deine Reise.</p>
+ <input id="username" maxlength="16" placeholder="Dein Username" autocomplete="nickname">
+ <button class="btn full" id="start">GAME STARTEN →</button>
+</section>
+<main id="app" class="hidden dashboard">
+ <section class="hero"><div class="eyebrow">WELCOME BACK, PLAYER</div><h1>Level up.<br><span style="color:var(--green)">Play more.</span></h1><p>Spiele Minigames, sammle XP und schalte neue Cosmetics frei.</p></section>
+ <section class="stats">
+  <div class="panel wide"><div class="stat-label">PLAYER</div><div class="stat-value" id="player">Player</div><div class="progress"><div id="progress"></div></div><div class="muted" style="font-size:12px;margin-top:7px" id="progressText">0 / 100 XP bis zum nächsten Level</div></div>
+  <div class="panel"><div class="stat-label">LEVEL</div><div class="stat-value" id="level">1</div></div>
+  <div class="panel"><div class="stat-label">COINS</div><div class="stat-value" id="coins">0</div></div>
+ </section>
+ <nav class="tabs"><button class="tab active" data-tab="games">🎮 Games</button><button class="tab" data-tab="shop">◆ Shop</button><button class="tab" data-tab="profile">◉ Profil</button></nav>
+ <section id="games">
+  <div class="section-title"><div><h2>Minigames</h2><p>Wähle ein Spiel und verdiene Belohnungen.</p></div></div>
+  <div class="games">
+   <button class="game" data-game="click"><div class="emoji">⚡</div><h3>Click Rush</h3><p>Wie viele Klicks schaffst du in 10 Sekunden?</p><span class="earn">XP verdienen →</span></button>
+   <button class="game" data-game="guess"><div class="emoji">🔢</div><h3>Number Guess</h3><p>Errate die geheime Zahl von 1 bis 20.</p><span class="earn">XP verdienen →</span></button>
+   <button class="game" data-game="memory"><div class="emoji">▦</div><h3>Memory</h3><p>Finde alle sechs Kartenpaare.</p><span class="earn">XP verdienen →</span></button>
+  </div>
+ </section>
+ <section id="shop" class="hidden">
+  <div class="section-title"><div><h2>Cosmetic Shop</h2><p>Hol dir einen neuen Look für dein Profil.</p></div></div><div class="shop" id="items"></div>
+ </section>
+ <section id="profile" class="hidden">
+  <div class="panel profile"><div class="eyebrow">PLAYER CARD</div><div class="avatar" id="avatar">◈</div><h2 id="profileName">Player</h2><div class="muted" id="profileLevel">LEVEL 1</div><div class="profile-grid"><div class="panel"><div class="stat-label">TOTAL XP</div><div class="stat-value" id="totalxp">0</div></div><div class="panel"><div class="stat-label">GAMES PLAYED</div><div class="stat-value" id="played">0</div></div></div><button class="btn secondary" id="reset" style="margin-top:20px">Fortschritt zurücksetzen</button></div>
+ </section>
+ <section id="play" class="hidden"><div class="panel playbox"><div style="display:flex;justify-content:space-between;align-items:center"><button class="btn secondary" id="back">← Zurück</button><span class="eyebrow" id="gameLabel">MINIGAME</span></div><div id="gameContent" style="padding:25px 0"></div></div></section>
+</main>
+<footer>GAMEHUB · Dein persönlicher Minigame Hub · Fortschritt wird lokal auf diesem Gerät gespeichert.</footer>
+</div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const fresh=()=>({name:"",xp:0,coins:0,played:0,owned:["◈"],skin:"◈"});
+let data;try{data=JSON.parse(localStorage.getItem("gamehub_save"))||fresh()}catch(e){data=fresh()}
+const save=()=>localStorage.setItem("gamehub_save",JSON.stringify(data));
+const level=()=>Math.floor(data.xp/100)+1;
+function refresh(){
+ $("player").textContent=data.name;$("level").textContent=level();$("coins").textContent=data.coins;
+ $("progress").style.width=(data.xp%100)+"%";$("progressText").textContent=(data.xp%100)+" / 100 XP bis zum nächsten Level";
+ $("avatar").textContent=data.skin;$("profileName").textContent=data.name;$("profileLevel").textContent="LEVEL "+level();
+ $("totalxp").textContent=data.xp;$("played").textContent=data.played;renderShop();
+}
+function reward(x,c){data.xp+=x;data.coins+=c;data.played++;save();refresh();$("gameContent").insertAdjacentHTML("beforeend",`<p style="color:var(--green);font-weight:900">+${x} XP · +${c} Coins</p><button class="btn" id="again">Nochmal spielen</button>`);$("again").onclick=()=>startGame(current)}
+$("start").onclick=()=>{let n=$("username").value.trim();if(!n)return alert("Bitte gib einen Username ein.");data.name=n;save();$("login").classList.add("hidden");$("app").classList.remove("hidden");refresh()};
+$("username").addEventListener("keydown",e=>{if(e.key==="Enter")$("start").click()});
+if(data.name){$("login").classList.add("hidden");$("app").classList.remove("hidden");refresh()}
+function tab(t){["games","shop","profile","play"].forEach(x=>$(x).classList.toggle("hidden",x!==t));document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===t))}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+const shop=[["◈","Default",0],["✦","Star",50],["♛","Royal",100],["⚡","Energy",150],["☯","Zen",200],["◆","Diamond",300]];
+function renderShop(){$("items").innerHTML=shop.map(([s,n,p],i)=>`<div class="panel item"><div class="skin">${s}</div><h3>${n}</h3><div class="muted" style="font-size:12px">${p?p+" Coins":"Gratis"}</div><button class="btn secondary" style="margin-top:12px;width:100%;font-size:12px" data-buy="${i}">${data.owned.includes(s)?(data.skin===s?"Ausgewählt":"Auswählen"):"Kaufen"}</button></div>`).join("");$("items").querySelectorAll("[data-buy]").forEach(b=>b.onclick=()=>{let [s,n,p]=shop[+b.dataset.buy];if(!data.owned.includes(s)){if(data.coins<p)return alert("Du brauchst mehr Coins!");data.coins-=p;data.owned.push(s)}data.skin=s;save();refresh()})}
+$("reset").onclick=()=>{if(confirm("Wirklich den gesamten Fortschritt löschen?")){localStorage.removeItem("gamehub_save");location.reload()}};
+$("back").onclick=()=>tab("games");
+let current="",timer=null,ended=false;
+document.querySelectorAll("[data-game]").forEach(b=>b.onclick=()=>startGame(b.dataset.game));
+function startGame(type){
+ current=type;ended=false;if(timer)clearInterval(timer);timer=null;tab("play");let area=$("gameContent");area.innerHTML="";
+ const finish=(x,c)=>{if(ended)return;ended=true;if(timer)clearInterval(timer);timer=null;reward(x,c)};
+ if(type==="click"){
+ $("gameLabel").textContent="CLICK RUSH";
+ area.innerHTML=`<div class="big" id="count">0</div><div class="muted">KLICKS</div><div class="big" style="font-size:38px;margin:10px" id="clock">10</div><button class="btn full" style="padding:28px;font-size:20px" id="hit">TAP TO CLICK</button><p class="muted">Der Timer startet beim ersten Klick.</p>`;
+ let count=0,time=10,started=false;
+ $("hit").onclick=()=>{if(ended)return;count++;$("count").textContent=count;if(!started){started=true;timer=setInterval(()=>{time--;$("clock").textContent=time;if(time<=0)finish(Math.min(60,count*2),Math.min(30,count))},1000)}};
+ }else if(type==="guess"){
+ $("gameLabel").textContent="NUMBER GUESS";let secret=Math.floor(Math.random()*20)+1,tries=0;
+ area.innerHTML=`<h2>Finde die geheime Zahl</h2><p class="muted">Sie liegt zwischen 1 und 20.</p><input id="number" type="number" min="1" max="20" placeholder="Dein Tipp" style="text-align:center;font-size:20px"><button class="btn full" id="try">PRÜFEN</button><p id="hint" class="muted">Viel Glück!</p>`;
+ $("try").onclick=()=>{if(ended)return;let v=+$("number").value;if(!Number.isInteger(v)||v<1||v>20){$("hint").textContent="Gib eine Zahl von 1 bis 20 ein.";return}tries++;$("number").value="";if(v===secret)finish(Math.max(10,50-tries*5),25);else $("hint").textContent=v<secret?"Die Zahl ist größer!":"Die Zahl ist kleiner!"};
+ }else{
+ $("gameLabel").textContent="MEMORY";let icons=["⚡","◆","♛","★","☯","●"],deck=[...icons,...icons].sort(()=>Math.random()-.5),opened=[],matched=0,moves=0;
+ area.innerHTML=`<h2>Finde alle Paare</h2><p class="muted" id="moves">Züge: 0</p><div class="memory" id="board"></div>`;
+ deck.forEach(v=>{let b=document.createElement("button");b.textContent="?";b.onclick=()=>{if(ended||opened.length===2||b.classList.contains("open")||b.dataset.done)return;b.textContent=v;b.classList.add("open");opened.push({b,v});if(opened.length===2){moves++;$("moves").textContent="Züge: "+moves;if(opened[0].v===opened[1].v){opened.forEach(o=>o.b.dataset.done="1");matched++;opened=[];if(matched===6)finish(60,40)}else{let pair=opened;setTimeout(()=>{if(ended)return;pair.forEach(o=>{o.b.textContent="?";o.b.classList.remove("open")});opened=[]},650)}}};$("board").appendChild(b)});
+ }
+}
+})();
+</script>
+</body>
+</html>
